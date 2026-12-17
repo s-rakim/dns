@@ -1,0 +1,1695 @@
+{
+  "_about": "Filter sources mydns knows about. Each entry is one downloadable list. 'urls' are tried in order, so put mirrors after the main address. 'format' is 'dns' for lists written for DNS blocking (hosts files, domain lists, adblock-style domain rules) and 'browser' for browser filter lists like uBlock Origin's, where only the whole-domain rules can be used at the DNS level. 'kind' is 'block' or 'allow'. 'group' decides where the list shows up in the dashboard. To add a source, append an entry here or paste a URL under Privacy > Add a blocklist.",
+  "lists": [
+    {
+      "id": "ublock-ads",
+      "name": "uBlock filters: Ads",
+      "source": "uBlock Origin",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://ublockorigin.github.io/uAssets/filters/filters.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssets@latest/filters/filters.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/filters.txt"
+      ],
+      "homepage": "https://github.com/uBlockOrigin/uAssets",
+      "description": "uBlock Origin's own ad list. Mostly cosmetic rules; mydns uses the whole-domain ones."
+    },
+    {
+      "id": "ublock-privacy",
+      "name": "uBlock filters: Privacy",
+      "source": "uBlock Origin",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://ublockorigin.github.io/uAssets/filters/privacy.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssets@latest/filters/privacy.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/privacy.txt"
+      ],
+      "homepage": "https://github.com/uBlockOrigin/uAssets",
+      "description": "uBlock Origin's tracker list."
+    },
+    {
+      "id": "ublock-badware",
+      "name": "uBlock filters: Badware risks",
+      "source": "uBlock Origin",
+      "group": "security",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://ublockorigin.github.io/uAssets/filters/badware.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssets@latest/filters/badware.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/badware.txt"
+      ],
+      "homepage": "https://github.com/uBlockOrigin/uAssets",
+      "description": "Sites known to push scams, fake downloads and other badware."
+    },
+    {
+      "id": "ublock-unbreak",
+      "name": "uBlock filters: Unbreak",
+      "source": "uBlock Origin",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://ublockorigin.github.io/uAssets/filters/unbreak.txt",
+        "https://cdn.jsdelivr.net/gh/uBlockOrigin/uAssets@latest/filters/unbreak.txt",
+        "https://raw.githubusercontent.com/uBlockOrigin/uAssets/master/filters/unbreak.txt"
+      ],
+      "homepage": "https://github.com/uBlockOrigin/uAssets",
+      "description": "Exceptions that undo over-blocking from other lists. Only its whole-domain exceptions apply here."
+    },
+    {
+      "id": "easylist",
+      "name": "EasyList",
+      "source": "EasyList",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://ublockorigin.github.io/uAssets/thirdparties/easylist.txt",
+        "https://easylist.to/easylist/easylist.txt"
+      ],
+      "homepage": "https://easylist.to",
+      "description": "The classic ad list that most browser blockers start from."
+    },
+    {
+      "id": "easyprivacy",
+      "name": "EasyPrivacy",
+      "source": "EasyList",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://ublockorigin.github.io/uAssets/thirdparties/easyprivacy.txt",
+        "https://easylist.to/easylist/easyprivacy.txt"
+      ],
+      "homepage": "https://easylist.to",
+      "description": "EasyList's companion list for trackers and analytics."
+    },
+    {
+      "id": "adguard-dns",
+      "name": "AdGuard DNS filter",
+      "source": "AdGuard",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt"
+      ],
+      "homepage": "https://github.com/AdguardTeam/AdGuardSDNSFilter",
+      "description": "The list behind AdGuard DNS, built for DNS-level blocking."
+    },
+    {
+      "id": "adguard-ads",
+      "name": "AdGuard Base (Ads)",
+      "source": "AdGuard",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "AdGuard's main browser ad list, in the uBlock Origin flavor."
+    },
+    {
+      "id": "adguard-mobile",
+      "name": "AdGuard Mobile Ads",
+      "source": "AdGuard",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/11.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Ad and tracker domains used inside mobile apps."
+    },
+    {
+      "id": "adaway",
+      "name": "AdAway Default Blocklist",
+      "source": "AdAway",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt"
+      ],
+      "homepage": "https://adaway.org",
+      "description": "Small, mobile-focused hosts list."
+    },
+    {
+      "id": "peter-lowe",
+      "name": "Peter Lowe's Ad and tracking server list",
+      "source": "Peter Lowe",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://pgl.yoyo.org/adservers/serverlist.php?hostformat=hosts&showintro=1&mimetype=plaintext"
+      ],
+      "homepage": "https://pgl.yoyo.org/adservers/",
+      "description": "Long-running, conservative list of ad and tracking servers. On by default in uBlock Origin."
+    },
+    {
+      "id": "dan-pollock",
+      "name": "Dan Pollock's hosts file",
+      "source": "Dan Pollock",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://someonewhocares.org/hosts/hosts"
+      ],
+      "homepage": "https://someonewhocares.org/hosts/",
+      "description": "Hand-kept hosts file covering ads, trackers and some malware."
+    },
+    {
+      "id": "stevenblack",
+      "name": "StevenBlack unified hosts",
+      "source": "StevenBlack",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
+      ],
+      "homepage": "https://github.com/StevenBlack/hosts",
+      "description": "Merged hosts file from several well-known sources."
+    },
+    {
+      "id": "oisd-small",
+      "name": "OISD small",
+      "source": "OISD",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://small.oisd.nl/"
+      ],
+      "homepage": "https://oisd.nl",
+      "description": "Ads and trackers with very few false positives."
+    },
+    {
+      "id": "oisd-big",
+      "name": "OISD big",
+      "source": "OISD",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://big.oisd.nl/"
+      ],
+      "homepage": "https://oisd.nl",
+      "description": "Wider OISD list: ads, trackers, malware and phishing."
+    },
+    {
+      "id": "hagezi-light",
+      "name": "HaGeZi Multi LIGHT",
+      "source": "HaGeZi",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/light.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/light.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Basic protection. Good for devices where nothing may break."
+    },
+    {
+      "id": "hagezi-normal",
+      "name": "HaGeZi Multi NORMAL",
+      "source": "HaGeZi",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/multi.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/multi.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "All-round protection with a low chance of breakage."
+    },
+    {
+      "id": "hagezi-pro",
+      "name": "HaGeZi Multi PRO",
+      "source": "HaGeZi",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Extended protection. The usual pick if you want one strong list."
+    },
+    {
+      "id": "hagezi-pro-plus",
+      "name": "HaGeZi Multi PRO++",
+      "source": "HaGeZi",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.plus.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Aggressive. Expect to allowlist a few things."
+    },
+    {
+      "id": "hagezi-ultimate",
+      "name": "HaGeZi Multi ULTIMATE",
+      "source": "HaGeZi",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/ultimate.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/ultimate.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Strictest HaGeZi list. Things will break."
+    },
+    {
+      "id": "hagezi-popupads",
+      "name": "HaGeZi Pop-Up Ads",
+      "source": "HaGeZi",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/popupads.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/popupads.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Pop-up, pop-under and malvertising domains."
+    },
+    {
+      "id": "urlhaus",
+      "name": "Online Malicious URL Blocklist",
+      "source": "URLhaus via malware-filter",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://malware-filter.gitlab.io/urlhaus-filter/urlhaus-filter-agh-online.txt"
+      ],
+      "homepage": "https://gitlab.com/malware-filter/urlhaus-filter",
+      "description": "Live malware distribution hosts from abuse.ch URLhaus. On by default in uBlock Origin."
+    },
+    {
+      "id": "phishing",
+      "name": "Phishing URL Blocklist",
+      "source": "malware-filter",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://malware-filter.gitlab.io/phishing-filter/phishing-filter-agh.txt"
+      ],
+      "homepage": "https://gitlab.com/malware-filter/phishing-filter",
+      "description": "Phishing hosts gathered from several public feeds."
+    },
+    {
+      "id": "hagezi-tif-medium",
+      "name": "HaGeZi Threat Intelligence Feeds (medium)",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.medium.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.medium.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Malware, phishing, scam and command-and-control domains from many feeds."
+    },
+    {
+      "id": "hagezi-tif",
+      "name": "HaGeZi Threat Intelligence Feeds (full)",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "The full threat feed, close to a million domains. Needs a bit more memory."
+    },
+    {
+      "id": "hagezi-fake",
+      "name": "HaGeZi Fake",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/fake.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/fake.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Fake shops, scam sites and other rip-offs."
+    },
+    {
+      "id": "hagezi-urlshortener",
+      "name": "HaGeZi URL Shorteners",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/urlshortener.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/urlshortener.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Link shorteners that are often used to hide where a link really goes."
+    },
+    {
+      "id": "nocoin",
+      "name": "NoCoin",
+      "source": "hoshsadiq",
+      "group": "security",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/hoshsadiq/adblock-nocoin-list/master/nocoin.txt"
+      ],
+      "homepage": "https://github.com/hoshsadiq/adblock-nocoin-list",
+      "description": "In-browser crypto miners."
+    },
+    {
+      "id": "hagezi-nrd7",
+      "name": "Newly registered domains, last 7 days",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/adblock/nrd7.txt",
+        "https://raw.githubusercontent.com/hagezi/nrd/main/adblock/nrd7.txt"
+      ],
+      "homepage": "https://github.com/hagezi/nrd",
+      "description": "Domains registered in the past week."
+    },
+    {
+      "id": "hagezi-nrd14",
+      "name": "Newly registered domains, days 8 to 14",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/adblock/nrd14-8.txt",
+        "https://raw.githubusercontent.com/hagezi/nrd/main/adblock/nrd14-8.txt"
+      ],
+      "homepage": "https://github.com/hagezi/nrd",
+      "description": "Second week of newly registered domains."
+    },
+    {
+      "id": "hagezi-nrd21",
+      "name": "Newly registered domains, days 15 to 21",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/adblock/nrd21-15.txt",
+        "https://raw.githubusercontent.com/hagezi/nrd/main/adblock/nrd21-15.txt"
+      ],
+      "homepage": "https://github.com/hagezi/nrd",
+      "description": "Third week of newly registered domains."
+    },
+    {
+      "id": "hagezi-nrd28",
+      "name": "Newly registered domains, days 22 to 28",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/adblock/nrd28-22.txt",
+        "https://raw.githubusercontent.com/hagezi/nrd/main/adblock/nrd28-22.txt"
+      ],
+      "homepage": "https://github.com/hagezi/nrd",
+      "description": "Fourth week of newly registered domains."
+    },
+    {
+      "id": "hagezi-dyndns",
+      "name": "HaGeZi Dynamic DNS",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/dyndns.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/dyndns.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Dynamic DNS services, which malware likes to hide behind."
+    },
+    {
+      "id": "hagezi-hoster",
+      "name": "HaGeZi Badware Hoster",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/hoster.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/hoster.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Free and cheap hosting services that are heavily abused for malware."
+    },
+    {
+      "id": "hagezi-spam-tlds",
+      "name": "HaGeZi Most Abused TLDs",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/spam-tlds-adblock.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/spam-tlds-adblock.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Whole top-level domains that are mostly used for spam and malware."
+    },
+    {
+      "id": "adguard-cname-trackers",
+      "name": "AdGuard disguised trackers",
+      "source": "AdGuard",
+      "group": "privacy",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_trackers_justdomains.txt"
+      ],
+      "homepage": "https://github.com/AdguardTeam/cname-trackers",
+      "description": "First-party subdomains that are really CNAMEs to tracking companies."
+    },
+    {
+      "id": "hagezi-referral",
+      "name": "HaGeZi Allowlist Referral",
+      "source": "HaGeZi",
+      "group": "allow",
+      "kind": "allow",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/whitelist-referral.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/whitelist-referral.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Lets affiliate and tracking links in emails and search results go through."
+    },
+    {
+      "id": "hagezi-native-apple",
+      "name": "Apple native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.apple.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.apple.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Telemetry built into Apple devices."
+    },
+    {
+      "id": "hagezi-native-amazon",
+      "name": "Amazon native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.amazon.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.amazon.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Alexa, Fire TV and Kindle telemetry."
+    },
+    {
+      "id": "hagezi-native-samsung",
+      "name": "Samsung native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.samsung.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.samsung.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Samsung phone and TV telemetry."
+    },
+    {
+      "id": "hagezi-native-windows",
+      "name": "Windows and Office native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.winoffice.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.winoffice.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Windows and Microsoft Office telemetry."
+    },
+    {
+      "id": "hagezi-native-xiaomi",
+      "name": "Xiaomi native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.xiaomi.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.xiaomi.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Xiaomi phone and smart-home telemetry."
+    },
+    {
+      "id": "hagezi-native-huawei",
+      "name": "Huawei native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.huawei.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.huawei.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Huawei device telemetry."
+    },
+    {
+      "id": "hagezi-native-lg",
+      "name": "LG webOS native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.lgwebos.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.lgwebos.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "LG smart TV telemetry."
+    },
+    {
+      "id": "hagezi-native-roku",
+      "name": "Roku native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.roku.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.roku.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Roku player and TV telemetry."
+    },
+    {
+      "id": "hagezi-native-tiktok",
+      "name": "TikTok native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.tiktok.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.tiktok.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "TikTok's tracking endpoints, without blocking the app itself."
+    },
+    {
+      "id": "hagezi-native-vivo",
+      "name": "Vivo native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.vivo.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.vivo.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Vivo phone telemetry."
+    },
+    {
+      "id": "hagezi-native-oppo",
+      "name": "OPPO and Realme native trackers",
+      "source": "HaGeZi",
+      "group": "native",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/native.oppo-realme.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/native.oppo-realme.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "OPPO and Realme phone telemetry."
+    },
+    {
+      "id": "hagezi-nsfw",
+      "name": "HaGeZi NSFW",
+      "source": "HaGeZi",
+      "group": "parental",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/nsfw.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/nsfw.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Adult content."
+    },
+    {
+      "id": "hagezi-gambling",
+      "name": "HaGeZi Gambling",
+      "source": "HaGeZi",
+      "group": "parental",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/gambling.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/gambling.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Online casinos, betting and lotteries. Large list."
+    },
+    {
+      "id": "hagezi-anti-piracy",
+      "name": "HaGeZi Anti Piracy",
+      "source": "HaGeZi",
+      "group": "parental",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/anti.piracy.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/anti.piracy.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Piracy sites, torrent trackers and illegal streaming."
+    },
+    {
+      "id": "hagezi-bypass",
+      "name": "HaGeZi DoH, VPN, TOR and Proxy Bypass",
+      "source": "HaGeZi",
+      "group": "parental",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/doh-vpn-proxy-bypass.txt",
+        "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/doh-vpn-proxy-bypass.txt"
+      ],
+      "homepage": "https://github.com/hagezi/dns-blocklists",
+      "description": "Public VPNs, proxies, Tor gateways and encrypted DNS servers that would get around your filtering."
+    },
+    {
+      "id": "hagezi-dga7",
+      "name": "HaGeZi DGA domains, last 7 days",
+      "source": "HaGeZi",
+      "group": "security",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/hagezi/nrd@latest/adblock/dga7.txt",
+        "https://raw.githubusercontent.com/hagezi/nrd/main/adblock/dga7.txt"
+      ],
+      "homepage": "https://github.com/hagezi/nrd",
+      "description": "Freshly registered random-looking domains made by domain generation algorithms. Large list."
+    },
+    {
+      "id": "adguard-tracking",
+      "name": "AdGuard Tracking Protection",
+      "source": "AdGuard",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/3.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "AdGuard's tracker and analytics list."
+    },
+    {
+      "id": "adguard-social",
+      "name": "AdGuard Social Media",
+      "source": "AdGuard",
+      "group": "ads",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/4.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Share buttons and social widgets that track you across sites."
+    },
+    {
+      "id": "1hosts-lite",
+      "name": "1Hosts (Lite)",
+      "source": "1Hosts",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/badmojr/1Hosts/master/Lite/adblock.txt"
+      ],
+      "homepage": "https://github.com/badmojr/1Hosts",
+      "description": "Ads, trackers and malicious domains with an eye on not breaking things."
+    },
+    {
+      "id": "1hosts-xtra",
+      "name": "1Hosts (Xtra)",
+      "source": "1Hosts",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/badmojr/1Hosts/master/Xtra/adblock.txt"
+      ],
+      "homepage": "https://github.com/badmojr/1Hosts",
+      "description": "The aggressive 1Hosts variant. Expect breakage."
+    },
+    {
+      "id": "goodbyeads",
+      "name": "GoodbyeAds",
+      "source": "GoodbyeAds",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/jerryn70/GoodbyeAds/master/Hosts/GoodbyeAds.txt"
+      ],
+      "homepage": "https://github.com/jerryn70/GoodbyeAds",
+      "description": "Mobile-focused ads, trackers and telemetry."
+    },
+    {
+      "id": "shadowwhisperer-tracking",
+      "name": "ShadowWhisperer Tracking",
+      "source": "ShadowWhisperer",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Tracking"
+      ],
+      "homepage": "https://github.com/ShadowWhisperer/BlockLists",
+      "description": "Analytics, metrics, location tracking and IP lookup services."
+    },
+    {
+      "id": "perflyst-smarttv",
+      "name": "Perflyst Smart-TV",
+      "source": "Perflyst",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/Perflyst/PiHoleBlocklist/master/SmartTV.txt"
+      ],
+      "homepage": "https://github.com/Perflyst/PiHoleBlocklist",
+      "description": "Smart TV telemetry and some on-screen ads."
+    },
+    {
+      "id": "anudeep",
+      "name": "Anudeep's ad servers",
+      "source": "anudeepND",
+      "group": "ads",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/anudeepND/blacklist/master/adservers.txt"
+      ],
+      "homepage": "https://github.com/anudeepND/blacklist",
+      "description": "Ad and tracking servers collected from the maintainer's own Pi-hole."
+    },
+    {
+      "id": "anti-ad",
+      "name": "anti-AD",
+      "source": "anti-AD",
+      "group": "regional",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-easylist.txt"
+      ],
+      "homepage": "https://github.com/privacy-protection-tools/anti-AD",
+      "description": "Ads and tracking on Chinese sites, apps and TV boxes."
+    },
+    {
+      "id": "hostsvn",
+      "name": "hostsVN",
+      "source": "hostsVN",
+      "group": "regional",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/bigdargon/hostsVN/master/hosts"
+      ],
+      "homepage": "https://github.com/bigdargon/hostsVN",
+      "description": "Vietnamese ad networks plus international mobile ads."
+    },
+    {
+      "id": "youslist",
+      "name": "YousList",
+      "source": "YousList",
+      "group": "regional",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/yous/YousList/master/hosts.txt"
+      ],
+      "homepage": "https://github.com/yous/YousList",
+      "description": "Ads on Korean-language sites."
+    },
+    {
+      "id": "frellwit-swedish",
+      "name": "Frellwit's Swedish Hosts File",
+      "source": "Frellwit",
+      "group": "regional",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/lassekongo83/Frellwits-filter-lists/master/Frellwits-Swedish-Hosts-File.txt"
+      ],
+      "homepage": "https://github.com/lassekongo83/Frellwits-filter-lists",
+      "description": "Swedish ads, tracking, scams and malware."
+    },
+    {
+      "id": "ad-wars",
+      "name": "ad-wars",
+      "source": "ad-wars",
+      "group": "regional",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts"
+      ],
+      "homepage": "https://github.com/jdlingyu/ad-wars",
+      "description": "Ads in Chinese apps such as Xiaomi, Tencent and iQIYI."
+    },
+    {
+      "id": "turk-adlist",
+      "name": "turk-adlist",
+      "source": "bkrucarci",
+      "group": "regional",
+      "kind": "block",
+      "format": "dns",
+      "urls": [
+        "https://raw.githubusercontent.com/bkrucarci/turk-adlist/master/hosts"
+      ],
+      "homepage": "https://github.com/bkrucarci/turk-adlist",
+      "description": "Ads on Turkish-language sites."
+    },
+    {
+      "id": "easylist-germany",
+      "name": "EasyList Germany",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://easylist.to/easylistgermany/easylistgermany.txt",
+        "https://easylist-downloads.adblockplus.org/easylistgermany.txt"
+      ],
+      "homepage": "https://easylist.to",
+      "description": "Ads on German-language sites."
+    },
+    {
+      "id": "easylist-italy",
+      "name": "EasyList Italy",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/easylistitaly.txt"
+      ],
+      "homepage": "https://easylist.to",
+      "description": "Ads on Italian-language sites."
+    },
+    {
+      "id": "easylist-spanish",
+      "name": "EasyList Spanish",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/easylistspanish.txt"
+      ],
+      "homepage": "https://easylist.to",
+      "description": "Ads on Spanish-language sites."
+    },
+    {
+      "id": "liste-ar",
+      "name": "Liste AR",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/Liste_AR.txt"
+      ],
+      "homepage": "https://easylist.to",
+      "description": "Ads on Arabic-language sites."
+    },
+    {
+      "id": "adguard-french",
+      "name": "AdGuard French",
+      "source": "AdGuard",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/16.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Ads on French-language sites."
+    },
+    {
+      "id": "adguard-japanese",
+      "name": "AdGuard Japanese",
+      "source": "AdGuard",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/7.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Ads on Japanese sites."
+    },
+    {
+      "id": "adguard-chinese",
+      "name": "AdGuard Chinese",
+      "source": "AdGuard",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/224.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Ads on Chinese sites."
+    },
+    {
+      "id": "adguard-turkish",
+      "name": "AdGuard Turkish",
+      "source": "AdGuard",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/13.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Ads on Turkish sites."
+    },
+    {
+      "id": "adguard-dutch",
+      "name": "AdGuard Dutch",
+      "source": "AdGuard",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/8.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Ads on Dutch sites."
+    },
+    {
+      "id": "adguard-spanish-portuguese",
+      "name": "AdGuard Spanish and Portuguese",
+      "source": "AdGuard",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/9.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Ads on Spanish and Portuguese sites."
+    },
+    {
+      "id": "adguard-ukrainian",
+      "name": "AdGuard Ukrainian",
+      "source": "AdGuard",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://filters.adtidy.org/extension/ublock/filters/23.txt"
+      ],
+      "homepage": "https://adguard.com/kb/general/ad-filtering/adguard-filters/",
+      "description": "Ads on Ukrainian sites."
+    },
+    {
+      "id": "ru-adlist",
+      "name": "RU AdList",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/easylist/ruadlist/master/RuAdList-uBO.txt"
+      ],
+      "homepage": "https://github.com/easylist/ruadlist",
+      "description": "Ads on Russian and Ukrainian sites."
+    },
+    {
+      "id": "easylist-hebrew",
+      "name": "EasyList Hebrew",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/easylist/EasyListHebrew/master/EasyListHebrew.txt"
+      ],
+      "homepage": "https://github.com/easylist/EasyListHebrew",
+      "description": "Ads on Hebrew-language sites."
+    },
+    {
+      "id": "easylist-czech-slovak",
+      "name": "EasyList Czech and Slovak",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/tomasko126/easylistczechandslovak/master/filters.txt"
+      ],
+      "homepage": "https://github.com/tomasko126/easylistczechandslovak",
+      "description": "Ads on Czech and Slovak sites."
+    },
+    {
+      "id": "polish-filters",
+      "name": "Polish filters for uBlock Origin",
+      "source": "MajkiIT",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/MajkiIT/polish-ads-filter/master/polish-adblock-filters/adblock.txt"
+      ],
+      "homepage": "https://github.com/MajkiIT/polish-ads-filter",
+      "description": "Ads on Polish sites."
+    },
+    {
+      "id": "abpindo",
+      "name": "ABPindo",
+      "source": "ABPindo",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/ABPindo/indonesianadblockrules/master/subscriptions/abpindo.txt"
+      ],
+      "homepage": "https://github.com/ABPindo/indonesianadblockrules",
+      "description": "Ads on Indonesian and Malaysian sites."
+    },
+    {
+      "id": "abpvn",
+      "name": "ABPVN",
+      "source": "ABPVN",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/abpvn/abpvn/master/filter/abpvn_ublock.txt"
+      ],
+      "homepage": "https://abpvn.com",
+      "description": "Ads on Vietnamese sites."
+    },
+    {
+      "id": "indianlist",
+      "name": "IndianList",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://easylist-downloads.adblockplus.org/indianlist.txt"
+      ],
+      "homepage": "https://easylist.to",
+      "description": "Ads on Indian-language sites."
+    },
+    {
+      "id": "latvian-list",
+      "name": "Latvian List",
+      "source": "Latvian List",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/Latvian-List/adblock-latvian/master/lists/latvian-list.txt"
+      ],
+      "homepage": "https://github.com/Latvian-List/adblock-latvian",
+      "description": "Ads on Latvian sites."
+    },
+    {
+      "id": "easylist-lithuania",
+      "name": "EasyList Lithuania",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/EasyList-Lithuania/easylist_lithuania/master/easylistlithuania.txt"
+      ],
+      "homepage": "https://github.com/EasyList-Lithuania/easylist_lithuania",
+      "description": "Ads on Lithuanian sites."
+    },
+    {
+      "id": "finnish-addition",
+      "name": "Finnish EasyList Addition",
+      "source": "EasyList",
+      "group": "regional",
+      "kind": "block",
+      "format": "browser",
+      "urls": [
+        "https://raw.githubusercontent.com/finnish-easylist-addition/finnish-easylist-addition/gh-pages/Finland_adb.txt"
+      ],
+      "homepage": "https://github.com/finnish-easylist-addition/finnish-easylist-addition",
+      "description": "Ads on Finnish sites."
+    }
+  ],
+  "natives": [
+    {
+      "id": "apple",
+      "name": "Apple",
+      "devices": "iOS, macOS, tvOS",
+      "list": "hagezi-native-apple"
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung",
+      "devices": "Phones, tablets, smart TVs",
+      "list": "hagezi-native-samsung"
+    },
+    {
+      "id": "windows",
+      "name": "Windows",
+      "devices": "Windows and Office",
+      "list": "hagezi-native-windows"
+    },
+    {
+      "id": "xiaomi",
+      "name": "Xiaomi",
+      "devices": "Phones, tablets, TVs, routers",
+      "list": "hagezi-native-xiaomi"
+    },
+    {
+      "id": "alexa",
+      "name": "Alexa",
+      "devices": "Echo, Fire TV, Kindle",
+      "list": "hagezi-native-amazon"
+    },
+    {
+      "id": "lg",
+      "name": "LG",
+      "devices": "webOS smart TVs",
+      "list": "hagezi-native-lg"
+    },
+    {
+      "id": "huawei",
+      "name": "Huawei",
+      "devices": "Phones and tablets",
+      "list": "hagezi-native-huawei"
+    },
+    {
+      "id": "roku",
+      "name": "Roku",
+      "devices": "All Roku devices",
+      "list": "hagezi-native-roku"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "devices": "TikTok app telemetry",
+      "list": "hagezi-native-tiktok"
+    },
+    {
+      "id": "vivo",
+      "name": "Vivo",
+      "devices": "Phones",
+      "list": "hagezi-native-vivo"
+    },
+    {
+      "id": "oppo",
+      "name": "OPPO and Realme",
+      "devices": "Phones",
+      "list": "hagezi-native-oppo"
+    }
+  ],
+  "security": [
+    {
+      "id": "threatIntelligenceFeeds",
+      "name": "Threat Intelligence Feeds",
+      "description": "Block domains known to spread malware, run phishing pages or control botnets. Pulls from URLhaus, the phishing filter, uBlock's badware list and HaGeZi's threat feeds.",
+      "lists": [
+        "urlhaus",
+        "phishing",
+        "ublock-badware",
+        "hagezi-tif-medium"
+      ],
+      "default": true
+    },
+    {
+      "id": "safeBrowsing",
+      "name": "Safe Browsing lookups",
+      "description": "Check new domains against AdGuard's malware and phishing database. Only a short hash prefix of each domain leaves your server.",
+      "engine": "safebrowsing",
+      "default": true
+    },
+    {
+      "id": "nrd",
+      "name": "Newly Registered Domains",
+      "description": "Block domains registered in the last 30 days. Fresh domains are a favorite for phishing and malware runs.",
+      "lists": [
+        "hagezi-nrd7",
+        "hagezi-nrd14",
+        "hagezi-nrd21",
+        "hagezi-nrd28"
+      ],
+      "default": false
+    },
+    {
+      "id": "algorithmicallyGeneratedDomains",
+      "name": "Algorithmically Generated Domains",
+      "description": "Block random-looking domains made by domain generation algorithms, which malware uses to rotate its servers. Uses HaGeZi's 7-day DGA list.",
+      "lists": [
+        "hagezi-dga7"
+      ],
+      "default": false
+    },
+    {
+      "id": "freeHostingDomains",
+      "name": "Free Hosting Domains",
+      "description": "Block the default subdomains of free hosting services like *.pages.dev, *.vercel.app and *.netlify.app. Sites on those services with their own domain still work.",
+      "domains": "free-hosting",
+      "default": false
+    },
+    {
+      "id": "ddns",
+      "name": "Dynamic DNS Hostnames",
+      "description": "Block hostnames from dynamic DNS services, which attackers can set up in seconds. Turn this off if you run your own DDNS name.",
+      "lists": [
+        "hagezi-dyndns"
+      ],
+      "default": false
+    },
+    {
+      "id": "tunnelingEndpoints",
+      "name": "Tunneling Endpoints",
+      "description": "Block public tunnels like ngrok and Cloudflare quick tunnels, which are often used to host throwaway phishing pages.",
+      "domains": "tunnels",
+      "default": false
+    },
+    {
+      "id": "dataDropServices",
+      "name": "Data Drop Services",
+      "description": "Block paste sites, anonymous file drops and request catchers that malware uses to pull commands or push stolen data. Legit uses get blocked too.",
+      "domains": "data-drops",
+      "default": false
+    },
+    {
+      "id": "dnsRebinding",
+      "name": "Local Network Addresses",
+      "description": "Block answers that point a public domain at a private address like 192.168.x.x, which is how DNS rebinding attacks work. Tailnet addresses are left alone.",
+      "rules": "rebinding",
+      "default": false
+    },
+    {
+      "id": "cryptojacking",
+      "name": "Cryptocurrency Mining",
+      "description": "Block in-browser crypto miners that use your devices without asking.",
+      "lists": [
+        "nocoin"
+      ],
+      "default": true
+    },
+    {
+      "id": "decentralizedWebGateways",
+      "name": "Decentralized Web Gateways",
+      "description": "Block public IPFS and ENS gateways, which are popular for hosting phishing pages that can't be taken down.",
+      "domains": "web3-gateways",
+      "default": false
+    },
+    {
+      "id": "highRiskTlds",
+      "name": "High-Risk TLDs",
+      "description": "Block whole top-level domains that are mostly used for spam and abuse, using HaGeZi's list.",
+      "lists": [
+        "hagezi-spam-tlds"
+      ],
+      "default": false
+    },
+    {
+      "id": "idnHomographs",
+      "name": "Punycode Domains",
+      "description": "Block internationalized (xn--) domains, the usual building block for look-alike phishing domains. This is all or nothing, so allowlist any real ones you use.",
+      "rules": "punycode",
+      "default": false
+    },
+    {
+      "id": "scams",
+      "name": "Scams and Fake Shops",
+      "description": "Block fake online stores and other scams.",
+      "lists": [
+        "hagezi-fake"
+      ],
+      "default": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "porn",
+      "name": "Porn",
+      "description": "Adult and pornographic sites, using HaGeZi's NSFW list and AdGuard's adult-site lookup.",
+      "lists": [
+        "hagezi-nsfw"
+      ],
+      "engine": "parental"
+    },
+    {
+      "id": "gambling",
+      "name": "Gambling",
+      "description": "Online casinos, betting and lotteries.",
+      "lists": [
+        "hagezi-gambling"
+      ],
+      "service_groups": [
+        "gambling"
+      ]
+    },
+    {
+      "id": "dating",
+      "name": "Dating",
+      "description": "Dating sites and apps.",
+      "service_groups": [
+        "dating"
+      ]
+    },
+    {
+      "id": "piracy",
+      "name": "Piracy",
+      "description": "Piracy sites, torrent trackers and illegal streaming.",
+      "lists": [
+        "hagezi-anti-piracy"
+      ]
+    },
+    {
+      "id": "mixed-content",
+      "name": "Mixed-Content Platforms",
+      "description": "Platforms that allow porn alongside everything else, like X, Reddit, Discord and Tumblr.",
+      "services": [
+        "twitter",
+        "reddit",
+        "discord",
+        "tumblr",
+        "imgur"
+      ]
+    },
+    {
+      "id": "online-gaming",
+      "name": "Online Gaming",
+      "description": "Game stores, launchers and online game networks like Xbox Live and PlayStation Network.",
+      "service_groups": [
+        "gaming"
+      ]
+    },
+    {
+      "id": "social-networks",
+      "name": "Social Media",
+      "description": "Social networks such as Facebook, Instagram, TikTok and Reddit.",
+      "service_groups": [
+        "social_network"
+      ]
+    },
+    {
+      "id": "remote-access",
+      "name": "Remote Access Tools",
+      "description": "Tools like AnyDesk and TeamViewer that let someone take over a device. Tech-support scammers love them.",
+      "domains": "remote-access"
+    },
+    {
+      "id": "video-streaming",
+      "name": "Video Streaming",
+      "description": "Streaming video services such as YouTube, Netflix and Disney+.",
+      "service_groups": [
+        "streaming"
+      ]
+    },
+    {
+      "id": "messaging",
+      "name": "Messaging",
+      "description": "Messaging apps such as WhatsApp, Signal and Telegram.",
+      "service_groups": [
+        "messenger"
+      ]
+    },
+    {
+      "id": "ai-assistants",
+      "name": "AI Assistants",
+      "description": "AI chat assistants such as ChatGPT, Gemini and Copilot.",
+      "service_groups": [
+        "ai"
+      ]
+    }
+  ],
+  "builtin_domains": {
+    "free-hosting": [
+      "pages.dev",
+      "workers.dev",
+      "vercel.app",
+      "netlify.app",
+      "github.io",
+      "gitlab.io",
+      "web.app",
+      "firebaseapp.com",
+      "herokuapp.com",
+      "glitch.me",
+      "replit.app",
+      "repl.co",
+      "onrender.com",
+      "fly.dev",
+      "surge.sh",
+      "000webhostapp.com",
+      "weebly.com",
+      "wixsite.com",
+      "webflow.io",
+      "framer.app",
+      "godaddysites.com",
+      "square.site",
+      "azurewebsites.net",
+      "appspot.com",
+      "blogspot.com"
+    ],
+    "tunnels": [
+      "ngrok.io",
+      "ngrok.app",
+      "ngrok.dev",
+      "ngrok-free.app",
+      "ngrok-free.dev",
+      "trycloudflare.com",
+      "loca.lt",
+      "localtunnel.me",
+      "serveo.net",
+      "localhost.run",
+      "lhr.life",
+      "devtunnels.ms",
+      "bore.pub",
+      "tunnelmole.net",
+      "pinggy.link"
+    ],
+    "data-drops": [
+      "pastebin.com",
+      "paste.ee",
+      "hastebin.com",
+      "rentry.co",
+      "controlc.com",
+      "privatebin.net",
+      "dpaste.org",
+      "paste.rs",
+      "termbin.com",
+      "0x0.st",
+      "webhook.site",
+      "pipedream.net",
+      "requestcatcher.com",
+      "beeceptor.com",
+      "interactsh.com",
+      "oast.fun",
+      "oast.pro",
+      "oast.live",
+      "oast.site",
+      "oast.me",
+      "oast.online",
+      "burpcollaborator.net",
+      "dnslog.cn",
+      "ceye.io",
+      "transfer.sh",
+      "temp.sh",
+      "file.io",
+      "gofile.io",
+      "catbox.moe",
+      "jsonblob.com",
+      "jsonbin.io",
+      "npoint.io"
+    ],
+    "web3-gateways": [
+      "ipfs.io",
+      "dweb.link",
+      "cloudflare-ipfs.com",
+      "w3s.link",
+      "nftstorage.link",
+      "gateway.pinata.cloud",
+      "4everland.io",
+      "ipfs.fleek.co",
+      "infura-ipfs.io",
+      "eth.limo",
+      "eth.link"
+    ],
+    "remote-access": [
+      "anydesk.com",
+      "teamviewer.com",
+      "logmein.com",
+      "logme.in",
+      "rustdesk.com",
+      "splashtop.com",
+      "ultraviewer.net",
+      "screenconnect.com",
+      "remotepc.com",
+      "gotomypc.com",
+      "getscreen.me",
+      "remotedesktop.google.com",
+      "supremocontrol.com",
+      "hoptodesk.com",
+      "dwservice.net",
+      "aeroadmin.com",
+      "ammyy.com"
+    ]
+  },
+  "not_available": [
+    {
+      "area": "Security",
+      "name": "AI-Driven Threat Detection",
+      "why": "NextDNS runs its own detection models on traffic from all of its users. A single self-hosted resolver has nothing comparable to train on. Threat feeds plus the DGA and newly registered lists cover part of the same ground."
+    },
+    {
+      "area": "Security",
+      "name": "Newly Active Domains",
+      "why": "Needs query history across millions of users to know what's rarely visited."
+    },
+    {
+      "area": "Security",
+      "name": "Untrusted Certificates",
+      "why": "Needs a crawler that checks the TLS certificate of every domain."
+    },
+    {
+      "area": "Security",
+      "name": "Residential Hosting",
+      "why": "Needs a commercial IP-to-ISP database."
+    },
+    {
+      "area": "Security",
+      "name": "DNS Payload Delivery",
+      "why": "The filtering engine can't trim response sizes."
+    },
+    {
+      "area": "Security",
+      "name": "Parked Domains",
+      "why": "No public, maintained list of parked domains to plug in."
+    },
+    {
+      "area": "Privacy",
+      "name": "Block Rotating Ad Domains",
+      "why": "Relies on NextDNS's own ad-infrastructure detection."
+    },
+    {
+      "area": "Settings",
+      "name": "Block page",
+      "why": "Showing a page for blocked HTTPS sites needs a certificate the browser trusts, so blocked names just get 0.0.0.0."
+    },
+    {
+      "area": "Settings",
+      "name": "CNAME flattening and Web3 resolution",
+      "why": "The filtering engine doesn't do either."
+    },
+    {
+      "area": "Settings",
+      "name": "Bypass Age Verification",
+      "why": "Depends on rewrites NextDNS maintains for each site."
+    },
+    {
+      "area": "Settings",
+      "name": "CSAM blocking",
+      "why": "The Project Arachnid feed is only given to vetted DNS operators."
+    },
+    {
+      "area": "Settings",
+      "name": "Log storage location and sharing",
+      "why": "Logs stay on your own box. Access goes to whoever your tailnet lets reach mydns, instead of invited accounts."
+    },
+    {
+      "area": "Analytics",
+      "name": "Traffic destination (countries)",
+      "why": "Needs a GeoIP database, which mydns doesn't ship."
+    },
+    {
+      "area": "Settings",
+      "name": "Anonymized EDNS Client Subnet",
+      "why": "Not needed here: upstream resolvers already see your own server's location, not a far-away data center."
+    },
+    {
+      "area": "Setup",
+      "name": "Linked IP and per-profile DoH/DoT addresses",
+      "why": "Not needed here: devices reach mydns over your tailnet, which is already encrypted by WireGuard, and each device is known by its tailnet address."
+    }
+  ],
+  "bypass": {
+    "lists": [
+      "hagezi-bypass"
+    ],
+    "services": [
+      "icloud_private_relay"
+    ]
+  },
+  "disguised_trackers": {
+    "lists": [
+      "adguard-cname-trackers"
+    ]
+  },
+  "affiliate": {
+    "lists": [
+      "hagezi-referral"
+    ]
+  },
+  "default_profile": {
+    "privacy_blocklists": [
+      "adguard-dns",
+      "ublock-ads",
+      "ublock-privacy",
+      "easylist",
+      "easyprivacy",
+      "peter-lowe"
+    ]
+  }
+}
