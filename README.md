@@ -1,12 +1,12 @@
 # mydns
 
-A DNS filter for your Tailscale network that you run yourself. Every device on
+A DNS filter for your tailnet that you run yourself. Every device on
 the tailnet sends its lookups to mydns, mydns drops the ads, trackers and junk
 using the lists you pick from a catalog of nearly 90 (uBlock Origin, AdGuard,
 EasyList, HaGeZi, OISD and more), and passes everything else to the DNS
 provider you choose.
 
-It works the way NextDNS does on a tailnet: you add one nameserver in the
+you add one nameserver in the
 Tailscale admin console and you're done. The difference is that the filtering,
 the logs and the dashboard all live on your own machine.
 
