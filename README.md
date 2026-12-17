@@ -1,7 +1,6 @@
 # mydns
 
-A DNS filter for your tailnet that you run yourself. Every device on
-the tailnet sends its lookups to mydns, mydns drops the ads, trackers and junk
+A DNS filter for your tailnet. Every device sends its lookups to mydns, mydns drops the ads, trackers and junk
 using the lists you pick from a catalog of nearly 90 (uBlock Origin, AdGuard,
 EasyList, HaGeZi, OISD and more), and passes everything else to the DNS
 provider you choose.
