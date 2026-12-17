@@ -1,0 +1,94 @@
+# mydns: DNS filtering for your tailnet.
+#
+#   python3 scripts/setup.py     # writes .env (engine password, Tailscale key, time zone)
+#   docker compose up -d
+#
+# All three containers share one network stack, the one Tailscale creates, so
+# the resolver and the dashboard sit on the tailnet address of "mydns" and see
+# each device's real tailnet IP. Nothing is published on the host by default.
+
+name: mydns
+
+services:
+  tailscale:
+    image: tailscale/tailscale:stable
+    hostname: ${TS_HOSTNAME:-mydns}
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_AUTH_ONCE: "true"
+      TS_HOSTNAME: ${TS_HOSTNAME:-mydns}
+      TS_STATE_DIR: /var/lib/tailscale
+      # kernel networking so the resolver sees the real 100.x address of every device
+      TS_USERSPACE: "false"
+      # mydns is the DNS server; it must not hand its own lookups back to itself
+      TS_ACCEPT_DNS: "false"
+      TS_SOCKET: /var/run/tailscale/tailscaled.sock
+      TS_EXTRA_ARGS: ${TS_EXTRA_ARGS:-}
+    volumes:
+      - ./data/tailscale:/var/lib/tailscale
+      - tailscale-run:/var/run/tailscale
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    restart: unless-stopped
+
+  engine:
+    # AdGuard Home does the actual DNS work. mydns sets it up and drives it,
+    # so you never need its own web page.
+    image: adguard/adguardhome:${ENGINE_VERSION:-v1.0.2}
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+    entrypoint: ["/opt/adguardhome/AdGuardHome"]
+    # The engine's own web API stays on localhost, out of reach of the tailnet,
+    # including during first-run setup.
+    command:
+      - --no-check-update
+      - -c
+      - /opt/adguardhome/conf/AdGuardHome.yaml
+      - -w
+      - /opt/adguardhome/work
+      - --web-addr
+      - 127.0.0.1:3000
+    volumes:
+      - ./data/engine/conf:/opt/adguardhome/conf
+      - ./data/engine/work:/opt/adguardhome/work
+    restart: unless-stopped
+
+  console:
+    build: ./console
+    image: mydns-console:local
+    network_mode: service:tailscale
+    depends_on:
+      - tailscale
+      - engine
+    environment:
+      TZ: ${TZ:-UTC}
+      MYDNS_ENGINE_URL: http://127.0.0.1:3000
+      MYDNS_ENGINE_SETUP_URL: http://127.0.0.1:3000
+      MYDNS_ENGINE_USER: mydns
+      MYDNS_ENGINE_PASSWORD: ${MYDNS_ENGINE_PASSWORD:?run scripts/setup.py first}
+      MYDNS_ENGINE_LISTS_DIR: /opt/adguardhome/work/userfilters
+      MYDNS_DNS_PORT: "53"
+      MYDNS_TS_SOCKET: /var/run/tailscale/tailscaled.sock
+      MYDNS_SECRET: ${MYDNS_SECRET:-}
+      MYDNS_ADMIN_PASSWORD: ${MYDNS_ADMIN_PASSWORD:-}
+      MYDNS_TRUSTED_NETWORKS: ${MYDNS_TRUSTED_NETWORKS:-}
+      MYDNS_HOSTNAMES: ${MYDNS_HOSTNAMES:-}
+    volumes:
+      - ./data/console:/data
+      # the engine reads the compiled lists from its own work folder
+      - ./data/engine/work/userfilters:/lists
+      - tailscale-run:/var/run/tailscale
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+volumes:
+  tailscale-run:

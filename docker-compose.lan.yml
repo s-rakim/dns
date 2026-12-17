@@ -1,0 +1,16 @@
+# Optional: also answer DNS for devices on your home network that can't run
+# Tailscale (TVs, consoles, printers). Use it on top of the main file:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.lan.yml up -d
+#
+# Set MYDNS_LAN_IP in .env to this machine's LAN address so port 53 doesn't
+# collide with a local resolver like systemd-resolved, and set
+# MYDNS_TRUSTED_NETWORKS (for example 192.168.1.0/24) if you also want to open
+# the dashboard from the LAN. Add LAN devices by IP on the Devices page.
+
+services:
+  tailscale:
+    ports:
+      - "${MYDNS_LAN_IP:-0.0.0.0}:53:53/udp"
+      - "${MYDNS_LAN_IP:-0.0.0.0}:53:53/tcp"
+      - "${MYDNS_LAN_IP:-0.0.0.0}:8080:8080/tcp"

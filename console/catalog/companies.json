@@ -1,0 +1,74 @@
+{
+  "_about": "Root domains owned by the five big platform companies. Used for the 'Big Tech share' panel in Analytics. Matching is on the root domain, so subdomains count too.",
+  "companies": [
+    {
+      "id": "google",
+      "name": "Google",
+      "domains": [
+        "google.com", "googleapis.com", "gstatic.com", "googleusercontent.com", "googlevideo.com",
+        "youtube.com", "ytimg.com", "youtu.be", "youtube-nocookie.com", "ggpht.com", "gvt1.com", "gvt2.com",
+        "gvt3.com", "doubleclick.net", "google-analytics.com", "googlesyndication.com", "googletagmanager.com",
+        "googletagservices.com", "googleadservices.com", "app-measurement.com", "firebaseio.com",
+        "firebaseapp.com", "firebase.google.com", "crashlytics.com", "android.com", "gmail.com", "1e100.net",
+        "withgoogle.com", "googledomains.com", "blogspot.com", "blogger.com", "chrome.com", "chromium.org",
+        "googleblog.com", "google.co.uk", "google.de", "google.fr", "google.ca", "google.com.au", "google.co.in",
+        "google.co.jp", "google.es", "google.it", "google.com.br", "google.nl", "googleoptimize.com",
+        "googlezip.net", "dns.google", "goo.gl", "g.co", "admob.com", "adsensecustomsearchads.com",
+        "fls.doubleclick.net", "2mdn.net", "waze.com", "nest.com", "fitbit.com", "recaptcha.net"
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "domains": [
+        "amazon.com", "amazonaws.com", "cloudfront.net", "amazon-adsystem.com", "media-amazon.com",
+        "ssl-images-amazon.com", "images-amazon.com", "amazonvideo.com", "primevideo.com", "aiv-cdn.net",
+        "aiv-delivery.net", "alexa.com", "amazonalexa.com", "amazontrust.com", "a2z.com", "amazon.dev",
+        "amazon.co.uk", "amazon.de", "amazon.fr", "amazon.ca", "amazon.co.jp", "amazon.in", "amazon.it",
+        "amazon.es", "amazon.com.au", "amazon.com.br", "amazon.nl", "twitch.tv", "ttvnw.net", "jtvnw.net",
+        "ring.com", "audible.com", "imdb.com", "media-imdb.com", "kindle.com", "amazonpay.com",
+        "awsstatic.com", "aws.dev", "amzn.to", "assoc-amazon.com", "amazon-dss.com", "zappos.com",
+        "wholefoodsmarket.com", "eero.com", "blink.com"
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "domains": [
+        "facebook.com", "facebook.net", "fbcdn.net", "fbsbx.com", "fb.com", "fb.me", "instagram.com",
+        "cdninstagram.com", "whatsapp.com", "whatsapp.net", "wa.me", "messenger.com", "m.me", "oculus.com",
+        "oculuscdn.com", "meta.com", "threads.net", "threads.com", "facebook.de", "fbpigeon.com",
+        "accountkit.com", "atdmt.com", "workplace.com", "meta.ai"
+      ]
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "domains": [
+        "apple.com", "icloud.com", "mzstatic.com", "apple-dns.net", "aaplimg.com", "cdn-apple.com",
+        "icloud-content.com", "me.com", "mac.com", "itunes.com", "apple.news", "apple-cloudkit.com",
+        "apple-mapkit.com", "apple-livephotoskit.com", "applemusic.com", "appleid.com", "itunes.apple.com",
+        "apps.apple.com", "safebrowsing.apple", "apple.co", "swcdn.apple.com", "push.apple.com",
+        "icloud.com.cn", "apple.com.cn", "appattest.apple.com", "shazam.com", "beatsbydre.com", "tv.apple.com",
+        "apzones.com", "mask.icloud.com", "applemusic.apple"
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft",
+      "domains": [
+        "microsoft.com", "msn.com", "live.com", "live.net", "office.com", "office.net", "office365.com",
+        "microsoftonline.com", "windows.com", "windows.net", "windowsupdate.com", "azure.com", "azure.net",
+        "azureedge.net", "azurefd.net", "azurewebsites.net", "bing.com", "bing.net", "bingapis.com",
+        "skype.com", "skypeassets.com", "xbox.com", "xboxlive.com", "xboxservices.com", "linkedin.com",
+        "licdn.com", "msftconnecttest.com", "msftncsi.com", "msedge.net", "sharepoint.com", "onedrive.com",
+        "outlook.com", "hotmail.com", "visualstudio.com", "github.com", "githubusercontent.com",
+        "githubassets.com", "github.io", "trafficmanager.net", "s-microsoft.com", "gfx.ms", "sfx.ms",
+        "clarity.ms", "msauth.net", "msftauth.net", "microsoftapp.net", "microsoftstore.com",
+        "dynamics.com", "office.org", "aka.ms", "msocdn.com", "onenote.com", "onenote.net", "teams.microsoft.com",
+        "microsoft365.com", "minecraft.net", "mojang.com", "nuget.org", "npmjs.com", "npmjs.org",
+        "vsassets.io", "vscode-cdn.net", "copilot.microsoft.com", "cloudapp.net", "mp.microsoft.com"
+      ]
+    }
+  ]
+}

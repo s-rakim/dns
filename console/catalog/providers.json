@@ -1,0 +1,100 @@
+{
+  "_about": "Upstream DNS providers mydns can forward to. Add a provider by appending an entry: give it an id, a name and one or more variants, each with the upstream addresses the engine should use. Addresses can be DoH (https://), DoT (tls://), DoQ (quic://), DNSCrypt (sdns://) or plain (1.2.3.4 / tcp://1.2.3.4). Use {param} placeholders for per-account values and list them under params.",
+  "providers": [
+    {
+      "id": "quad9",
+      "name": "Quad9",
+      "site": "https://quad9.net",
+      "variants": [
+        {"id": "secure", "label": "Malware blocking", "upstreams": ["https://dns.quad9.net/dns-query"]},
+        {"id": "unsecured", "label": "No filtering", "upstreams": ["https://dns10.quad9.net/dns-query"]},
+        {"id": "ecs", "label": "Malware blocking with ECS", "upstreams": ["https://dns11.quad9.net/dns-query"]}
+      ]
+    },
+    {
+      "id": "adguard",
+      "name": "AdGuard DNS",
+      "site": "https://adguard-dns.io/en/public-dns.html",
+      "variants": [
+        {"id": "default", "label": "Blocks ads and trackers", "upstreams": ["https://dns.adguard-dns.com/dns-query"]},
+        {"id": "family", "label": "Family protection", "upstreams": ["https://family.adguard-dns.com/dns-query"]},
+        {"id": "unfiltered", "label": "No filtering", "upstreams": ["https://unfiltered.adguard-dns.com/dns-query"]}
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare",
+      "site": "https://one.one.one.one",
+      "variants": [
+        {"id": "standard", "label": "No filtering", "upstreams": ["https://cloudflare-dns.com/dns-query"]},
+        {"id": "security", "label": "Malware blocking", "upstreams": ["https://security.cloudflare-dns.com/dns-query"]},
+        {"id": "family", "label": "Malware and adult content blocking", "upstreams": ["https://family.cloudflare-dns.com/dns-query"]}
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google Public DNS",
+      "site": "https://developers.google.com/speed/public-dns",
+      "variants": [
+        {"id": "standard", "label": "No filtering", "upstreams": ["https://dns.google/dns-query"]}
+      ]
+    },
+    {
+      "id": "opendns",
+      "name": "OpenDNS",
+      "site": "https://www.opendns.com",
+      "variants": [
+        {"id": "standard", "label": "Standard", "upstreams": ["https://doh.opendns.com/dns-query"]},
+        {"id": "familyshield", "label": "FamilyShield (adult content blocking)", "upstreams": ["https://doh.familyshield.opendns.com/dns-query"]}
+      ]
+    },
+    {
+      "id": "cleanbrowsing",
+      "name": "CleanBrowsing",
+      "site": "https://cleanbrowsing.org",
+      "variants": [
+        {"id": "security", "label": "Security filter", "upstreams": ["https://doh.cleanbrowsing.org/doh/security-filter/"]},
+        {"id": "adult", "label": "Adult filter", "upstreams": ["https://doh.cleanbrowsing.org/doh/adult-filter/"]},
+        {"id": "family", "label": "Family filter", "upstreams": ["https://doh.cleanbrowsing.org/doh/family-filter/"]}
+      ]
+    },
+    {
+      "id": "dns4eu",
+      "name": "DNS4EU",
+      "site": "https://joindns4.eu/for-public",
+      "variants": [
+        {"id": "protective", "label": "Protective", "upstreams": ["https://protective.joindns4.eu/dns-query"]},
+        {"id": "noads", "label": "Protective with ad blocking", "upstreams": ["https://noads.joindns4.eu/dns-query"]},
+        {"id": "child", "label": "Protective with child protection", "upstreams": ["https://child.joindns4.eu/dns-query"]},
+        {"id": "child-noads", "label": "Child protection and ad blocking", "upstreams": ["https://child-noads.joindns4.eu/dns-query"]},
+        {"id": "unfiltered", "label": "No filtering", "upstreams": ["https://unfiltered.joindns4.eu/dns-query"]}
+      ]
+    },
+    {
+      "id": "controld",
+      "name": "Control D",
+      "site": "https://controld.com/free-dns",
+      "params": [
+        {"id": "resolver", "label": "Resolver ID (only for your own Control D account)", "pattern": "^[A-Za-z0-9]{4,40}$"}
+      ],
+      "variants": [
+        {"id": "p0", "label": "Free: no filtering", "upstreams": ["https://freedns.controld.com/p0"]},
+        {"id": "p1", "label": "Free: malware", "upstreams": ["https://freedns.controld.com/p1"]},
+        {"id": "p2", "label": "Free: malware and ads", "upstreams": ["https://freedns.controld.com/p2"]},
+        {"id": "p3", "label": "Free: malware, ads and social", "upstreams": ["https://freedns.controld.com/p3"]},
+        {"id": "account", "label": "Your Control D resolver", "upstreams": ["https://dns.controld.com/{resolver}"], "needs": ["resolver"]}
+      ]
+    },
+    {
+      "id": "nextdns",
+      "name": "NextDNS",
+      "site": "https://nextdns.io",
+      "params": [
+        {"id": "profile", "label": "NextDNS profile ID", "pattern": "^[a-z0-9]{6}$"}
+      ],
+      "variants": [
+        {"id": "profile", "label": "Your NextDNS profile", "upstreams": ["https://dns.nextdns.io/{profile}"], "needs": ["profile"]}
+      ]
+    }
+  ]
+}
