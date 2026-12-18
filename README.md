@@ -28,6 +28,17 @@ What you get:
   CleanBrowsing, DNS4EU, Control D, your NextDNS profile, or your own DoH, DoT,
   DoQ or plain servers.
 
+## Two ways to run it
+
+- **On a box of yours, with Docker.** That's what the rest of this page covers.
+  AdGuard Home does the DNS work, and everything stays in your house.
+- **On Cloudflare Workers, with no server.** Same dashboard, same profiles and
+  lists, with settings and logs in your Cloudflare account. Devices reach it
+  over DNS-over-HTTPS, or the whole tailnet goes through a small relay. Needs
+  the $5/month Workers plan. See [serverless/README.md](serverless/README.md).
+
+A settings export from either one imports into the other.
+
 ## How it fits together
 
 ```
