@@ -45,9 +45,11 @@ What you get:
                                           Quad9 / AdGuard DNS / your pick
 ```
 
-All three containers share the network stack that the Tailscale container
-creates, so DNS and the dashboard sit on the tailnet address of `mydns` and
-nothing is published on the host. The engine is [AdGuard Home], run headless:
+All three containers share one network stack, held by a tiny placeholder
+container (`net`), so DNS and the dashboard sit on the tailnet address of
+`mydns` and nothing is published on the host. Because the placeholder owns the
+stack rather than Tailscale, restarting or updating the Tailscale container
+doesn't cut the engine and the dashboard off. The engine is [AdGuard Home], run headless:
 mydns sets it up on first start and keeps its web API on `127.0.0.1`, so you
 never use its own interface.
 

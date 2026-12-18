@@ -2,19 +2,19 @@
 
 :root {
   color-scheme: light;
-  --page: #f6f5f1;
+  --page: #ffffff;
   --surface: #ffffff;
-  --surface-2: #faf9f6;
-  --hover: #f2f0eb;
-  --border: #e7e3db;
-  --border-strong: #d5d0c6;
-  --text: #1c1b18;
-  --text-2: #5c5852;
-  --text-3: #858077;
-  --accent: #0f766e;
-  --accent-hover: #0c625b;
-  --accent-soft: #e4f2ef;
-  --accent-text: #0b5c55;
+  --surface-2: #f5f5f5;
+  --hover: #f0f0f0;
+  --border: #ededed;
+  --border-strong: #dbdbdb;
+  --text: #222222;
+  --text-2: #545454;
+  --text-3: #767676;
+  --accent: #0082c9;
+  --accent-hover: #006aa3;
+  --accent-soft: #e5f2fa;
+  --accent-text: #00639a;
   --on-accent: #ffffff;
   --danger: #b42318;
   --danger-soft: #fdeceb;
@@ -22,11 +22,11 @@
   --ok-soft: #e6f4ea;
   --warn: #8a5a00;
   --warn-soft: #fdf3d8;
-  --focus: 0 0 0 3px rgba(15, 118, 110, 0.3);
+  --focus: 0 0 0 3px rgba(0, 130, 201, 0.35);
   --shadow: 0 1px 2px rgba(28, 27, 24, 0.05);
   --shadow-pop: 0 12px 32px rgba(28, 27, 24, 0.14), 0 2px 6px rgba(28, 27, 24, 0.06);
   --radius: 12px;
-  --radius-sm: 8px;
+  --radius-sm: 10px;
   --sidebar: 256px;
   --knob: #ffffff;
   --shadow-knob: 0 1px 2px rgba(0, 0, 0, 0.25);
@@ -38,9 +38,9 @@
   --series-5: #ee7fac;
   --series-6: #008a17;
   --series-7: #6a4ce2;
-  --series-other: #c9c4ba;
-  --grid: #ece9e3;
-  --axis: #cfcac0;
+  --series-other: #c8c8c8;
+  --grid: #ededed;
+  --axis: #cccccc;
   --chart-surface: #ffffff;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 14px;
@@ -51,27 +51,27 @@
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
     color-scheme: dark;
-    --page: #0f0f0e;
-    --surface: #191919;
-    --surface-2: #1f1f1e;
-    --hover: #252523;
-    --border: #2c2b29;
-    --border-strong: #3a3936;
-    --text: #edebe7;
-    --text-2: #aaa59c;
-    --text-3: #87837b;
-    --accent: #2cc2ae;
-    --accent-hover: #4fd4c2;
-    --accent-soft: rgba(44, 194, 174, 0.13);
-    --accent-text: #5ad8c6;
-    --on-accent: #062b26;
+    --page: #171717;
+    --surface: #1e1e1e;
+    --surface-2: #232323;
+    --hover: #2a2a2a;
+    --border: #2f2f2f;
+    --border-strong: #404040;
+    --text: #ebebeb;
+    --text-2: #b0b0b0;
+    --text-3: #8c8c8c;
+    --accent: #3fa9e8;
+    --accent-hover: #62b9ed;
+    --accent-soft: rgba(63, 169, 232, 0.15);
+    --accent-text: #74bff0;
+    --on-accent: #ffffff;
     --danger: #f2706a;
     --danger-soft: rgba(242, 112, 106, 0.13);
     --ok: #53c556;
     --ok-soft: rgba(83, 197, 86, 0.13);
     --warn: #e8b84a;
     --warn-soft: rgba(232, 184, 74, 0.13);
-    --focus: 0 0 0 3px rgba(44, 194, 174, 0.35);
+    --focus: 0 0 0 3px rgba(63, 169, 232, 0.4);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
     --series-1: #338ced;
@@ -84,33 +84,33 @@
     --series-other: #4a4844;
     --grid: #2a2a28;
     --axis: #474643;
-    --chart-surface: #191919;
+    --chart-surface: #1e1e1e;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #0f0f0e;
-  --surface: #191919;
-  --surface-2: #1f1f1e;
-  --hover: #252523;
-  --border: #2c2b29;
-  --border-strong: #3a3936;
-  --text: #edebe7;
-  --text-2: #aaa59c;
-  --text-3: #87837b;
-  --accent: #2cc2ae;
-  --accent-hover: #4fd4c2;
-  --accent-soft: rgba(44, 194, 174, 0.13);
-  --accent-text: #5ad8c6;
-  --on-accent: #062b26;
+  --page: #171717;
+  --surface: #1e1e1e;
+  --surface-2: #232323;
+  --hover: #2a2a2a;
+  --border: #2f2f2f;
+  --border-strong: #404040;
+  --text: #ebebeb;
+  --text-2: #b0b0b0;
+  --text-3: #8c8c8c;
+  --accent: #3fa9e8;
+  --accent-hover: #62b9ed;
+  --accent-soft: rgba(63, 169, 232, 0.15);
+  --accent-text: #74bff0;
+  --on-accent: #ffffff;
   --danger: #f2706a;
   --danger-soft: rgba(242, 112, 106, 0.13);
   --ok: #53c556;
   --ok-soft: rgba(83, 197, 86, 0.13);
   --warn: #e8b84a;
   --warn-soft: rgba(232, 184, 74, 0.13);
-  --focus: 0 0 0 3px rgba(44, 194, 174, 0.35);
+  --focus: 0 0 0 3px rgba(63, 169, 232, 0.4);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
   --series-1: #338ced;
@@ -123,7 +123,7 @@
   --series-other: #4a4844;
   --grid: #2a2a28;
   --axis: #474643;
-  --chart-surface: #191919;
+  --chart-surface: #1e1e1e;
 }
 
 *,
@@ -1718,6 +1718,211 @@ table.data th.num {
   gap: 16px;
 }
 
+/* ---------- cloud-style shell ----------
+   A coloured backdrop with a slim header, and the app itself on a rounded
+   panel: navigation on the left, content on the right. */
+
+:root {
+  --header-h: 50px;
+  --backdrop: linear-gradient(135deg, #0069a6 0%, #0082c9 45%, #2ea4e6 100%);
+  --on-backdrop: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --nav-active: var(--accent-soft);
+  --pill: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --backdrop: linear-gradient(135deg, #062a42 0%, #0b3d5e 50%, #0f4e78 100%);
+    --nav-bg: rgba(30, 30, 30, 0.85);
+  }
+}
+
+:root[data-theme="dark"] {
+  --backdrop: linear-gradient(135deg, #062a42 0%, #0b3d5e 50%, #0f4e78 100%);
+  --nav-bg: rgba(30, 30, 30, 0.85);
+}
+
+body {
+  background: var(--backdrop) fixed;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: none;
+}
+
+.header {
+  flex: none;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  color: var(--on-backdrop);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.header .brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--on-backdrop);
+}
+
+.header-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.header-title {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+.header-version {
+  margin-left: auto;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle .icon-btn {
+  color: var(--on-backdrop);
+}
+
+.nav-toggle .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.frame {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--sidebar) minmax(0, 1fr);
+  margin: 0 8px 8px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--page);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar {
+  position: static;
+  height: auto;
+  min-height: 0;
+  padding: 8px;
+  gap: 8px;
+  border-right: 1px solid var(--border);
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+}
+
+.main {
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--page);
+}
+
+.content {
+  padding: 24px 32px 56px;
+}
+
+/* navigation: full-round pills, the current page filled light blue */
+.nav a {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--pill);
+  color: var(--text);
+}
+
+.nav a:hover {
+  background: var(--hover);
+}
+
+.nav a[aria-current="page"] {
+  background: var(--nav-active);
+  color: var(--accent-text);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.nav-label {
+  padding: 14px 14px 4px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.switcher-btn {
+  border-radius: var(--pill);
+  padding: 6px 12px 6px 6px;
+  box-shadow: none;
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
+.side-foot {
+  border-top: 0;
+}
+
+/* controls: pill buttons and fields */
+.btn,
+.input,
+.select,
+.seg {
+  border-radius: var(--pill);
+}
+
+.textarea {
+  border-radius: var(--radius-sm);
+}
+
+.icon-btn {
+  border-radius: 50%;
+}
+
+.seg button {
+  border-radius: var(--pill);
+}
+
+.card {
+  box-shadow: none;
+}
+
+.menu {
+  border-radius: 12px;
+}
+
+.menu-item {
+  border-radius: var(--pill);
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1100px) {
@@ -1933,4 +2138,35 @@ table.data th.num {
 td .list-problem {
   margin-top: 4px;
   font-size: 12px;
+}
+
+/* cloud-style shell on small screens: the navigation slides in */
+@media (max-width: 880px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .header-sep,
+  .header-version {
+    display: none;
+  }
+
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .sidebar {
+    position: fixed;
+    background: var(--surface);
+  }
+
+  .topbar {
+    display: none;
+  }
+
+  .content {
+    padding: 20px 16px 56px;
+  }
 }

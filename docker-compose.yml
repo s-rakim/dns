@@ -3,16 +3,29 @@
 #   python3 scripts/setup.py     # writes .env (engine password, Tailscale key, time zone)
 #   docker compose up -d
 #
-# All three containers share one network stack, the one Tailscale creates, so
+# All containers share one network stack, held by the tiny "net" container, so
 # the resolver and the dashboard sit on the tailnet address of "mydns" and see
 # each device's real tailnet IP. Nothing is published on the host by default.
+#
+# "net" owns the stack instead of tailscale so that a tailscale restart (an
+# update, a failed login) doesn't strand the engine and the console in a dead
+# network namespace with no way out until they are restarted too.
 
 name: mydns
 
 services:
+  net:
+    # Holds the shared network stack and does nothing else, so it never needs
+    # to restart. Same idea as the pause container in a Kubernetes pod.
+    image: registry.k8s.io/pause:3.10
+    hostname: ${TS_HOSTNAME:-mydns}
+    restart: unless-stopped
+
   tailscale:
     image: tailscale/tailscale:stable
-    hostname: ${TS_HOSTNAME:-mydns}
+    network_mode: service:net
+    depends_on:
+      - net
     environment:
       TS_AUTHKEY: ${TS_AUTHKEY:-}
       TS_AUTH_ONCE: "true"
@@ -37,8 +50,9 @@ services:
     # AdGuard Home does the actual DNS work. mydns sets it up and drives it,
     # so you never need its own web page.
     image: adguard/adguardhome:${ENGINE_VERSION:-v1.0.2}
-    network_mode: service:tailscale
+    network_mode: service:net
     depends_on:
+      - net
       - tailscale
     entrypoint: ["/opt/adguardhome/AdGuardHome"]
     # The engine's own web API stays on localhost, out of reach of the tailnet,
@@ -59,8 +73,9 @@ services:
   console:
     build: ./console
     image: mydns-console:local
-    network_mode: service:tailscale
+    network_mode: service:net
     depends_on:
+      - net
       - tailscale
       - engine
     environment:

@@ -9,7 +9,7 @@
 # the dashboard from the LAN. Add LAN devices by IP on the Devices page.
 
 services:
-  tailscale:
+  net:
     ports:
       - "${MYDNS_LAN_IP:-0.0.0.0}:53:53/udp"
       - "${MYDNS_LAN_IP:-0.0.0.0}:53:53/tcp"

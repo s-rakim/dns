@@ -545,9 +545,10 @@
 
   function rerender() {
     const active = document.activeElement && document.activeElement.id;
-    const scroll = window.scrollY;
+    const scroller = $('.main');
+    const scroll = scroller ? scroller.scrollTop : 0;
     renderPage();
-    window.scrollTo(0, scroll);
+    if (scroller) scroller.scrollTop = scroll;
     if (active) {
       const again = document.getElementById(active);
       if (again) again.focus({ preventScroll: true });
@@ -577,17 +578,23 @@
     if (!$('.app', root)) {
       clear(root).append(
         h('div', { class: 'app' },
-          h('aside', { class: 'sidebar', id: 'sidebar' }),
-          h('div', { class: 'main' },
-            h('header', { class: 'topbar' },
-              iconBtn('menu', 'Open menu', () => setNav(true)),
-              h('strong', { id: 'topbar-title' }, 'mydns')),
-            h('main', { class: 'content', id: 'content' }))));
+          h('header', { class: 'header' },
+            h('span', { class: 'nav-toggle' }, iconBtn('menu', 'Open menu', () => setNav(true))),
+            h('a', { class: 'header-brand', href: '#/' },
+              h('span', { class: 'brand-mark' }, icon('funnel')), 'mydns'),
+            h('span', { class: 'header-sep', 'aria-hidden': 'true' }),
+            h('strong', { id: 'topbar-title', class: 'header-title' }, ''),
+            h('span', { id: 'header-version', class: 'header-version' }, '')),
+          h('div', { class: 'frame' },
+            h('aside', { class: 'sidebar', id: 'sidebar' }),
+            h('div', { class: 'main' },
+              h('main', { class: 'content', id: 'content' })))));
     }
     setNav(false);
     renderSidebar();
     renderPage();
-    window.scrollTo(0, 0);
+    const scroller = $('.main');
+    if (scroller) scroller.scrollTop = 0;
   }
 
   function setNav(open) {
@@ -656,9 +663,9 @@
     }, icon(theme === 'dark' ? 'moon' : theme === 'light' ? 'sun' : 'sun', 'sm'),
     theme === 'dark' ? 'Dark' : theme === 'light' ? 'Light' : 'Auto theme');
 
+    const ver = $('#header-version');
+    if (ver) ver.textContent = S.boot.version ? 'v' + S.boot.version : '';
     side.append(
-      h('div', { class: 'brand' }, h('span', { class: 'brand-mark' }, icon('funnel')), 'mydns',
-        h('small', null, 'v' + (S.boot.version || ''))),
       h('div', { class: 'switcher' }, switcherBtn, menu),
       nav, nav2,
       h('div', { class: 'side-foot' }, h('div', { id: 'status-line' }), h('div', { class: 'inline' }, themeBtn)));
