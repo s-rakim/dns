@@ -273,7 +273,9 @@ def normalize_settings(raw: dict, profile_ids: set[str]) -> dict:
 def normalize_custom_list(raw: dict, existing: set[str]) -> dict | None:
     from urllib.parse import urlparse
 
-    url = str(raw.get("url") or "").strip()
+    urls = raw.get("urls") if isinstance(raw.get("urls"), list) else []
+    # a saved list keeps its address under "urls"; a new one from the API sends "url"
+    url = str(raw.get("url") or (urls[0] if urls else "") or "").strip()
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         return None
