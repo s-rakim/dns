@@ -5,6 +5,12 @@ it behaves the way you'd expect from NextDNS. "Different" means mydns gets you
 there another way. "Not in mydns" lists what a self-hosted box can't do, and
 why. The same list is on the Server page of the dashboard.
 
+The Cloudflare Workers build ([serverless/README.md](../serverless/README.md))
+matches this map with a few changes: devices connect over DNS-over-HTTPS (each
+profile gets its own link, like NextDNS endpoints) or through the tailnet relay,
+DNS-over-TLS endpoints and DoQ/DNSCrypt upstreams aren't possible from a Worker,
+and logs are kept for up to 90 days.
+
 ## Setup
 
 | NextDNS | mydns | How |

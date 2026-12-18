@@ -5,7 +5,7 @@ from pathlib import Path
 
 from tests import helpers
 from mydns.catalog import Catalog
-from mydns.store import Store, normalize_profile
+from mydns.store import Store, normalize_custom_list, normalize_profile
 from mydns.sync import label_key
 
 
@@ -25,6 +25,13 @@ class StoreTests(unittest.TestCase):
         pid = state["settings"]["default_profile"]
         self.assertIn(pid, state["profiles"])
         self.assertTrue(self.path.exists())
+
+    def test_custom_lists_survive_later_saves(self):
+        store = Store(self.path, self.catalog, "UTC")
+        store.update(lambda st: st["custom_lists"].append(normalize_custom_list({"url": "https://example.com/list.txt"}, set())))
+        store.update(lambda st: None)
+        lists = Store(self.path, self.catalog, "UTC").get()["custom_lists"]
+        self.assertEqual([c["urls"] for c in lists], [["https://example.com/list.txt"]])
 
     def test_updates_bump_the_revision_and_persist(self):
         store = Store(self.path, self.catalog, "UTC")

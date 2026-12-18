@@ -1,0 +1,18 @@
+{
+  "name": "mydns-serverless",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "mydns as a Cloudflare Worker: DoH filtering, the same dashboard, storage in D1 and R2.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute mydns --remote --file schema.sql",
+    "db:init:local": "wrangler d1 execute mydns --local --file schema.sql",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

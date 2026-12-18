@@ -1,0 +1,37 @@
+# mydns on Cloudflare Workers. See README.md in this folder for the full setup.
+name = "mydns"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The dashboard is the same one the Docker version serves.
+[assets]
+directory = "../console/static"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mydns"
+database_id = "REPLACE_WITH_YOUR_D1_ID"   # printed by: npx wrangler d1 create mydns
+
+[[r2_buckets]]
+binding = "LISTS"
+bucket_name = "mydns-lists"
+
+# List refreshes, analytics rollups and log cleanup.
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+# Used for analytics days and recreation time.
+MYDNS_TIMEZONE = "UTC"
+
+# Secrets, set with `npx wrangler secret put <NAME>`:
+#   MYDNS_ADMIN_PASSWORD  the dashboard password (required)
+#   MYDNS_RELAY_KEY       shared with the tailnet relay (only if you run it)
+#   MYDNS_SECRET          signs login cookies; optional, defaults to one derived from the password
+
+[observability]
+enabled = true
