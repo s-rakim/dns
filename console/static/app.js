@@ -193,6 +193,8 @@
     'quest', 'buzz', 'monster', 'tk', 'ml', 'ga', 'cf', 'gq', 'work', 'support'];
 
   const profile = () => S.state.profiles[S.route.profile];
+  // the Cloudflare Workers build (serverless/) serves this same dashboard
+  const serverless = () => Boolean(S.boot && S.boot.server && S.boot.server.mode === 'serverless');
   const defaultId = () => S.state.settings.default_profile;
   const profileName = (pid) => (S.state.profiles[pid] || {}).name || 'Unknown profile';
 
@@ -307,7 +309,7 @@
     } catch (err) {
       // try again below
     }
-    pollTimer = setTimeout(pollApplied, 900);
+    pollTimer = setTimeout(pollApplied, serverless() ? 4000 : 900);
   }
 
   // ------------------------------------------------------------------ small components
@@ -702,11 +704,11 @@
       text = 'Engine not reachable';
     } else if (S.applying || st.applying) {
       dot = 'busy';
-      text = 'Applying changes…';
+      text = serverless() && st.pending_lists ? `Downloading ${st.pending_lists === 1 ? 'a list' : `${st.pending_lists} lists`}…` : 'Applying changes…';
     } else if (st.last_error) {
       dot = 'warn';
       text = 'Last sync had a problem';
-    } else if (!st.tailnet.connected) {
+    } else if (!st.tailnet.connected && !serverless()) {
       dot = 'warn';
       text = 'Filtering on, Tailscale offline';
     }
@@ -800,7 +802,7 @@
       const who = r.device_name || r.client;
       title = r.profile === pid ? 'This device is using mydns with this profile'
         : `This device is using mydns with the “${profileName(r.profile)}” profile`;
-      text = `Seen as ${who}${r.transport === 'tailnet' ? ', over your tailnet' : ''}.`;
+      text = `Seen as ${who}${r.transport === 'tailnet' ? ', over your tailnet' : r.transport === 'doh' ? ', over DNS-over-HTTPS' : ''}.`;
     } else if (pr.state === 'unseen') {
       cls = 'bad';
       iconName = 'alert';
@@ -824,6 +826,7 @@
 
   function pageSetup(p) {
     runProbe(false);
+    if (serverless()) return pageSetupServerless(p);
     const ts = S.status.tailnet || {};
     const v4 = (ts.ips || []).find((ip) => !ip.includes(':'));
     const isDefault = p.id === defaultId();
@@ -888,6 +891,132 @@
     ];
   }
 
+  // ---- Setup, Workers build: the relay for the tailnet, DoH links for single devices
+
+  function dohUrl(p, device) {
+    const base = `${S.boot.server.origin}${S.boot.server.doh_path}/${p.endpoint}`;
+    const name = (device || '').trim().replace(/[^A-Za-z0-9 ._'-]/g, '').replace(/ /g, '--').slice(0, 40);
+    return name ? `${base}/${encodeURIComponent(name)}` : base;
+  }
+
+  function appleProfile(p, device) {
+    const url = dohUrl(p, device);
+    const host = new URL(url).hostname;
+    const uuid = () => crypto.randomUUID().toUpperCase();
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const label = esc(`mydns · ${p.name}${device ? ` · ${device}` : ''}`);
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key><string>HTTPS</string>
+        <key>ServerURL</key><string>${esc(url)}</string>
+      </dict>
+      <key>PayloadDisplayName</key><string>${label}</string>
+      <key>PayloadIdentifier</key><string>mydns.${esc(host)}.${p.id}.dns</string>
+      <key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+      <key>PayloadUUID</key><string>${uuid()}</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDisplayName</key><string>${label}</string>
+  <key>PayloadIdentifier</key><string>mydns.${esc(host)}.${p.id}</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>${uuid()}</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>
+`;
+    const a = h('a', { href: URL.createObjectURL(new Blob([xml], { type: 'application/x-apple-aspen-config' })), download: `mydns-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}${device ? '-' + device.toLowerCase().replace(/[^a-z0-9]+/g, '-') : ''}.mobileconfig` });
+    document.body.append(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  function relayCard() {
+    const relay = S.status.relay || {};
+    const v4 = (relay.ips || []).find((ip) => !ip.includes(':'));
+    const origin = S.boot.server.origin;
+    return card({
+      title: 'Your whole tailnet, through the relay',
+      desc: 'Tailscale only takes IP addresses as nameservers, and a Worker only speaks HTTPS. A small relay on any always-on machine in your tailnet bridges the two. It keeps no settings; everything still lives here.',
+      body: h('div', { class: 'stack' },
+        relay.connected
+          ? note('ok', 'The relay ', h('b', null, relay.name || 'on your tailnet'), ' checked in ', ago(relay.seen), v4 ? [' from ', h('span', { class: 'mono' }, v4)] : null, '.')
+          : note('warn', relay.seen ? `The relay last checked in ${ago(relay.seen)}. ` : 'No relay has checked in yet. ', 'Set one up with the first step.'),
+        h('ol', { class: 'steps' },
+          h('li', null, h('div', null,
+            h('span', null, 'On a machine that stays on and is already on your tailnet (a Pi, a NAS, a small VM), run the relay. With Docker:'),
+            h('div', null, copyBox(`MYDNS_URL=${origin} MYDNS_RELAY_KEY=… docker compose -f relay/docker-compose.yml up -d`)),
+            h('span', { class: 'faint' }, 'Use the relay key you set with ', h('span', { class: 'mono' }, 'wrangler secret put MYDNS_RELAY_KEY'), '. Without Docker, ', h('span', { class: 'mono' }, 'relay/mydns-relay.py'), ' runs on any Python 3.9+. The serverless README has both.'))),
+          h('li', null, h('div', null,
+            h('span', null, 'In the Tailscale admin console, under ', h('b', null, 'DNS'), ' → ', h('b', null, 'Nameservers'), ', choose ', h('b', null, 'Add nameserver'), ' → ', h('b', null, 'Custom'), ' and enter the relay\'s address:'),
+            h('div', { class: 'inline' }, v4 ? copyBox(v4) : h('span', { class: 'muted' }, 'shown here once the relay checks in'),
+              linkBtn('Open DNS settings', 'https://login.tailscale.com/admin/dns', { external: true, small: true })))),
+          h('li', null, h('div', null, h('span', null, 'Turn on ', h('b', null, 'Override DNS servers'), ', and remove any other global nameserver. Tailscale asks all of them at once, so a second one would let blocked names through.')))),
+        note('', 'Devices are told apart by their tailnet address, so profiles picked by hand, by tag or by owner work exactly like the Docker version. Using exit nodes? Turn on ',
+          h('b', null, 'Use with exit node'), ' on the nameserver.')),
+    });
+  }
+
+  function dohCard(p) {
+    const device = h('input', { class: 'input', id: `doh-device-${p.id}`, placeholder: 'Optional: a name for the device, like Maya iPad', maxlength: 40, autocomplete: 'off' });
+    const out = h('div', { class: 'inline' });
+    const draw = () => clear(out).append(copyBox(dohUrl(p, device.value)));
+    device.addEventListener('input', draw);
+    draw();
+    const rotate = async () => {
+      if (!(await confirmBox('Make a new link?', 'Devices set up with the old link stop getting answers until you give them the new one.', 'Make a new link', true))) return;
+      const r = await mutate(() => api('POST', `/profiles/${p.id}/endpoint`));
+      if (r) { setProfile(r.profile); rerender(); toast('New link ready. Update your devices.'); }
+    };
+    return card({
+      title: 'One device, straight to the Worker',
+      desc: 'For a device that isn\'t on Tailscale, or when you don\'t want to run a relay. This link is the profile: anyone with it uses this profile, so treat it like a password.',
+      body: h('div', { class: 'stack' },
+        field('DNS-over-HTTPS link', h('div', { class: 'stack' }, device, out), 'With a device name, the device gets its own row in logs, analytics and on the Devices page.'),
+        h('div', { class: 'inline' }, btn('iPhone, iPad or Mac profile', { icon: 'download', small: true, onClick: () => appleProfile(p, device.value.trim()) }),
+          btn('New link', { kind: 'ghost', small: true, onClick: rotate })),
+        h('ul', { class: 'plain-list' },
+          h('li', null, h('b', null, 'iPhone, iPad, Mac: '), 'open the downloaded profile, then install it under Settings → General → VPN & Device Management (on a Mac, System Settings → Privacy & Security → Profiles).'),
+          h('li', null, h('b', null, 'Chrome, Edge, Brave: '), 'Settings → Privacy and security → Use secure DNS → Custom, and paste the link. Firefox: Settings → Privacy & Security → DNS over HTTPS → Max Protection → Custom.'),
+          h('li', null, h('b', null, 'Android: '), 'its Private DNS setting needs DNS-over-TLS, which a Worker can\'t offer. Use the relay over Tailscale, or the secure DNS setting in Chrome for the browser only.'),
+          h('li', null, h('b', null, 'Windows and Linux: '), 'the relay is the simple way. Browsers can use the link on their own.')),
+        note('', 'A device that runs Tailscale with ', h('b', null, 'Override DNS servers'), ' on sends its lookups wherever Tailscale says, so pick one path per device: the relay, or this link.')),
+    });
+  }
+
+  function pageSetupServerless(p) {
+    const isDefault = p.id === defaultId();
+    const members = S.devices.filter((d) => d.profile === p.id);
+    const users = [...new Set(S.devices.map((d) => d.user).filter(Boolean))].sort();
+    const who = card({
+      title: 'Devices using this profile',
+      desc: isDefault ? 'This is the default profile: every tailnet device you haven\'t put in another profile uses it.'
+        : 'Pick devices by hand on the Devices page, let tags and owners decide below, or give a device this profile\'s link.',
+      actions: [linkBtn('Manage devices', '#/devices', { small: true, icon: 'devices' })],
+      flush: true,
+      body: h('div', null,
+        members.length ? h('div', { class: 'rows' }, members.map((d) => deviceRow(d))) : empty('No devices yet',
+          'Devices show up here after their first lookup through the relay, or through a link with a device name.'),
+        h('div', { class: 'card-body' }, assignRules(p, users))),
+    });
+    return [
+      head('Setup', 'Send DNS through mydns on Cloudflare, then choose which devices use this profile.'),
+      probeCard(),
+      relayCard(),
+      dohCard(p),
+      who,
+      testCard(p),
+    ];
+  }
+
   function upstreamPreview(up) {
     if (up.provider === 'custom') return up.custom || [];
     const prov = S.catalog.providers.find((x) => x.id === up.provider);
@@ -900,6 +1029,7 @@
     if (d.assigned_by === 'device') return badge('picked by hand', 'accent');
     if (d.assigned_by === 'tag') return badge('by tag');
     if (d.assigned_by === 'user') return badge('by owner');
+    if (d.assigned_by === 'link') return badge('by link');
     return badge('default');
   }
 
@@ -907,7 +1037,7 @@
     return h('div', { class: 'row' },
       h('span', { class: 'item-icon' }, icon(d.source === 'manual' ? 'globe' : 'devices', 'sm')),
       h('div', { class: 'row-main' },
-        h('div', { class: 'title' }, d.label, d.self ? badge('this server') : null, assignedLabel(d)),
+        h('div', { class: 'title' }, d.label, d.self ? badge(serverless() ? 'the relay' : 'this server') : null, assignedLabel(d)),
         h('div', { class: 'meta' }, [d.os, d.user, (d.tags || []).join(' '), (d.ips || [])[0]].filter(Boolean).map((x) => h('span', null, x)))),
       h('span', { class: 'status-line' }, h('span', { class: 'dot ' + (d.online ? 'ok' : '') }), d.online ? 'online' : ago(Date.parse(d.last_seen) / 1000)));
   }
@@ -1890,7 +2020,7 @@
     const st = S.state.settings;
     const isDefault = p.id === defaultId();
     const retention = [[3600, '1 hour'], [21600, '6 hours'], [86400, '1 day'], [604800, '1 week'], [2592000, '1 month'],
-      [7776000, '3 months'], [15552000, '6 months'], [31536000, '1 year']].map(([value, label]) => ({ value, label }));
+      [7776000, '3 months'], [15552000, '6 months'], [31536000, '1 year']].filter(([value]) => !serverless() || value <= 7776000).map(([value, label]) => ({ value, label }));
 
     return [
       head('Settings', `Settings for the ${p.name} profile.`),
@@ -1995,7 +2125,9 @@
         const area = h('textarea', { class: 'textarea mono', id: 'up-custom', placeholder: 'https://dns.example/dns-query\ntls://dns.example\n9.9.9.9' });
         area.value = (draft.custom || []).join('\n');
         area.addEventListener('input', () => { draft.custom = area.value.split(/\n+/).map((x) => x.trim()).filter(Boolean); });
-        box.append(field('Servers, one per line', area, 'Plain IPs, tls://, https://, quic:// and sdns:// all work.'));
+        box.append(field('Servers, one per line', area, serverless()
+          ? 'https://, tls:// and plain IPs (asked over TCP) work. quic:// and sdns:// can\'t be reached from a Worker and are skipped.'
+          : 'Plain IPs, tls://, https://, quic:// and sdns:// all work.'));
       }
       if (prov) box.append(h('div', { class: 'faint' }, 'Sends lookups to ', h('span', { class: 'mono' }, upstreamPreview(draft).join(', '))));
     };
@@ -2068,7 +2200,8 @@
         h('td', null, h('div', { class: 'inline' },
           h('span', { class: 'dot ' + (d.online ? 'ok' : '') , title: d.online ? 'online' : 'offline' }),
           h('div', null,
-            h('div', { class: 'inline' }, h('b', null, d.label), d.self ? badge('this server') : null, d.source === 'manual' ? badge('by IP') : null,
+            h('div', { class: 'inline' }, h('b', null, d.label), d.self ? badge(serverless() ? 'the relay' : 'this server') : null, d.source === 'manual' ? badge('by IP') : null,
+              d.source === 'doh' ? badge('DoH link') : null,
               iconBtn('edit', `Rename ${d.label}`, () => renameDevice(d))),
             h('div', { class: 'faint' }, [d.nickname ? d.name : null, d.os, d.user].filter(Boolean).join(' · ')),
             (d.tags || []).length ? h('div', { class: 'chips' }, d.tags.map((t) => badge(t))) : null))),
@@ -2076,27 +2209,31 @@
         h('td', null, d.online ? 'Online' : `Seen ${ago(Date.parse(d.last_seen) / 1000)}`),
         h('td', { class: 'num' }, act.queries ? numberFmt.format(act.queries) : '—',
           act.blocked ? h('div', { class: 'faint' }, `${numberFmt.format(act.blocked)} blocked`) : null),
-        h('td', null, sel, h('div', { class: 'faint' }, d.assigned_by === 'tag' ? 'picked by tag' : d.assigned_by === 'user' ? 'picked by owner' : d.assigned_by === 'device' ? 'picked by hand' : 'default profile')),
-        h('td', null, d.source === 'manual' ? iconBtn('trash', `Forget ${d.label}`, async () => {
+        h('td', null, sel, h('div', { class: 'faint' }, d.assigned_by === 'tag' ? 'picked by tag' : d.assigned_by === 'user' ? 'picked by owner' : d.assigned_by === 'device' ? 'picked by hand' : d.assigned_by === 'link' ? 'picked by its link' : 'default profile')),
+        h('td', null, d.source === 'manual' || d.source === 'doh' ? iconBtn('trash', `Forget ${d.label}`, async () => {
           if (!(await confirmBox(`Forget ${d.label}?`, 'mydns stops treating this address as a known device.', 'Forget', true))) return;
           if (await mutate(() => api('DELETE', `/devices/${encodeURIComponent(d.key)}`))) { await reloadState(); await reloadDevices(); rerender(); }
         }, 'danger') : null));
     });
 
     const tailnet = S.status.tailnet || {};
+    const offline = serverless()
+      ? 'No relay has checked in lately, so only devices that used a DoH link with a device name, and devices added by IP, are listed.'
+      : 'mydns can\'t see your tailnet right now, so only devices added by IP are listed.';
     return [
-      head('Devices', 'Everything on your tailnet, and the profile each device uses.'),
-      tailnet.connected ? null : note('warn', 'mydns can\'t see your tailnet right now, so only devices added by IP are listed.'),
+      head('Devices', serverless() ? 'Your tailnet (through the relay), devices on a DoH link, and the profile each one uses.' : 'Everything on your tailnet, and the profile each device uses.'),
+      tailnet.connected ? null : note('warn', offline),
       card({
         flush: true,
         body: S.devices.length ? h('div', { class: 'table-scroll' }, h('table', { class: 'data' },
           h('thead', null, h('tr', null, h('th', null, 'Device'), h('th', null, 'Address'), h('th', null, 'Status'), h('th', { class: 'num' }, 'Queries (24 h)'), h('th', null, 'Profile'), h('th', null, ''))),
-          h('tbody', null, rows))) : empty('No devices yet', 'Once mydns is on your tailnet, devices show up here by themselves.'),
+          h('tbody', null, rows))) : empty('No devices yet', serverless() ? 'Run the relay, or give a device a DoH link with its name, and it shows up here.' : 'Once mydns is on your tailnet, devices show up here by themselves.'),
       }),
       card({
         title: 'How devices get a profile',
         body: h('ol', { class: 'steps' },
           h('li', null, h('div', null, h('b', null, 'Picked by hand'), h('span', { class: 'muted' }, 'Choose a profile in the table above. This always wins.'))),
+          serverless() ? h('li', null, h('div', null, h('b', null, 'By DoH link'), h('span', { class: 'muted' }, 'A device on a profile\'s link uses that profile.'))) : null,
           h('li', null, h('div', null, h('b', null, 'By Tailscale tag'), h('span', { class: 'muted' }, 'For example every device tagged tag:kids. Set this on a profile\'s Setup page.'))),
           h('li', null, h('div', null, h('b', null, 'By owner'), h('span', { class: 'muted' }, 'Every device a person logs into Tailscale with.'))),
           h('li', null, h('div', null, h('b', null, 'The default profile'), h('span', { class: 'muted' }, `Everything else uses ${profileName(defaultId())}.`)))),
@@ -2131,7 +2268,8 @@
     };
     return card({
       title: 'Devices that aren\'t on Tailscale',
-      desc: 'If mydns also answers your home network (see the README), add those devices by IP so they get a name and a profile.',
+      desc: serverless() ? 'If the relay also answers your home network (see serverless/README.md), add those devices by IP so they get a name and a profile.'
+        : 'If mydns also answers your home network (see the README), add those devices by IP so they get a name and a profile.',
       body: h('div', { class: 'form-row' }, field('Name', name), field('IP addresses', ips), field('Profile', prof), btn('Add device', { icon: 'plus', onClick: save })),
     });
   }
@@ -2168,7 +2306,7 @@
       head('Server', 'Settings that apply to every profile.', [btn('Sync now', { icon: 'refresh', onClick: async () => { await mutate(() => api('POST', '/sync')); } })]),
       card({
         title: 'Status',
-        body: h('dl', { class: 'kv' },
+        body: serverless() ? serverlessStatus(status) : h('dl', { class: 'kv' },
           h('dt', null, 'Filtering engine'), h('dd', null, status.engine.ok ? `Running (AdGuard Home ${status.engine.version})` : `Not reachable: ${status.engine.error}`),
           h('dt', null, 'Tailscale'), h('dd', null, ts.connected ? `${ts.name} on ${ts.tailnet || 'your tailnet'} · ${(ts.ips || []).join(', ')}` : `Not connected. ${ts.error || ''}`.trim()),
           h('dt', null, 'Last sync'), h('dd', null, status.last_apply ? ago(status.last_apply) : 'not yet'),
@@ -2191,7 +2329,7 @@
           toggleRow({ id: 'sw-cache', title: 'Cache', desc: 'Remember answers so repeat lookups are instant.', on: st.cache.enabled, onChange: (on) => saveSettings({ cache: { enabled: on } }) }),
           toggleRow({ id: 'sw-optimistic', title: 'Serve stale while refreshing', desc: 'Answer from cache right away even when an entry just expired, and refresh it in the background.', on: st.cache.optimistic, onChange: (on) => saveSettings({ cache: { optimistic: on } }) }),
           toggleRow({ id: 'sw-boost', title: 'Cache Boost', desc: 'Keep every answer for at least 5 minutes, even when a site asks for less. Fewer lookups, slightly slower failovers.', on: st.cache.boost, onChange: (on) => saveSettings({ cache: { boost: on } }) }),
-          row('Bootstrap servers', 'Plain DNS servers used only to find the upstream providers themselves.', (() => {
+          serverless() ? null : row('Bootstrap servers', 'Plain DNS servers used only to find the upstream providers themselves.', (() => {
             const input = h('input', { class: 'input wide', value: st.bootstrap.join(', '), 'aria-label': 'Bootstrap servers', id: 'bootstrap' });
             input.addEventListener('change', () => saveSettings({ bootstrap: input.value.split(/[\s,]+/).filter(Boolean) }));
             return input;
@@ -2245,6 +2383,18 @@
     ];
   }
 
+  function serverlessStatus(status) {
+    const relay = status.relay || {};
+    return h('dl', { class: 'kv' },
+      h('dt', null, 'Runs on'), h('dd', null, `Cloudflare Workers · ${S.boot.server.origin.replace(/^https?:\/\//, '')}`),
+      h('dt', null, 'Tailnet relay'), h('dd', null, relay.connected
+        ? `${relay.name || 'relay'} on ${relay.tailnet || 'your tailnet'} · ${(relay.ips || []).join(', ')} · checked in ${ago(relay.seen)}`
+        : (relay.seen ? `Last checked in ${ago(relay.seen)}` : 'None yet (only needed for whole-tailnet filtering)')),
+      h('dt', null, 'Last maintenance'), h('dd', null, status.last_apply ? ago(status.last_apply) : 'not yet (runs every 10 minutes)'),
+      h('dt', null, 'Lists updated'), h('dd', null, status.last_list_update ? ago(status.last_list_update) : (status.pending_lists ? `${status.pending_lists} still downloading` : 'not yet')),
+      status.last_error ? [h('dt', null, 'Last problem'), h('dd', null, status.last_error)] : null);
+  }
+
   // ------------------------------------------------------------------ login (only when a password is set)
 
   function showLogin() {
@@ -2262,7 +2412,7 @@
     };
     root.append(h('div', { class: 'center' }, h('form', { class: 'card login', onsubmit: submit },
       h('div', { class: 'brand' }, h('span', { class: 'brand-mark' }, icon('funnel')), 'mydns'),
-      h('p', { class: 'muted' }, 'This mydns has a password set.'),
+      h('p', { class: 'muted' }, 'Enter the dashboard password.'),
       field('Password', pw), msg, h('button', { class: 'btn primary', type: 'submit' }, 'Log in'))));
     pw.focus();
   }
